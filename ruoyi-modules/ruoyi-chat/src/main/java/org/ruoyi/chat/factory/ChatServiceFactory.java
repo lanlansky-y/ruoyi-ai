@@ -24,7 +24,7 @@ public class ChatServiceFactory implements ApplicationContextAware {
 
     @Override
     public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
-        // 获取计费服务
+        // 获取计费服务，先初始化好，给下面用：new BillingChatServiceProxy(originalService, chatCostService);
         this.chatCostService = applicationContext.getBean(IChatCostService.class);
 
         // 初始化时收集所有IChatService的实现

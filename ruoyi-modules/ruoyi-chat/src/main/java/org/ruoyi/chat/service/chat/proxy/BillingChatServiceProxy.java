@@ -21,6 +21,7 @@ import java.util.function.Consumer;
 @RequiredArgsConstructor
 public class BillingChatServiceProxy implements IChatService {
 
+    // 实际的聊天服务，比如说DeepSeekChatImpl
     private final IChatService delegate;
     private final IChatCostService chatCostService;
 
@@ -51,6 +52,7 @@ public class BillingChatServiceProxy implements IChatService {
 
         try {
             // 调用实际的聊天服务
+            // 调用实际的聊天服务，比如说DeepSeekChatImpl
             return delegate.chat(chatRequest, billingEmitter);
         } catch (Exception e) {
             log.error("聊天服务执行失败", e);

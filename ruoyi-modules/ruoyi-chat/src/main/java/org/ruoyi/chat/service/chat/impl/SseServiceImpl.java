@@ -124,6 +124,7 @@ public class SseServiceImpl implements ISseService {
                 chatCostService.saveMessage(chatRequest);
             }
             // 自动选择模型并获取对应的聊天服务
+            // 此时返回的ChatService是BillingChatServiceProxy
             IChatService chatService = autoSelectModelAndGetService(chatRequest);
 
             // 用户消息只保存不计费，AI回复由BillingChatServiceProxy自动处理计费
@@ -179,6 +180,7 @@ public class SseServiceImpl implements ISseService {
             // 自动设置请求参数中的模型名称
             chatRequest.setModel(chatModelVo.getModelName());
             // 直接返回对应的聊天服务
+            // 此时返回的ChatService是BillingChatServiceProxy
             return chatServiceFactory.getChatService(chatModelVo.getCategory());
         } catch (Exception e) {
             log.error("模型选择和服务获取失败: {}", e.getMessage(), e);
